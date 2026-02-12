@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Judith 💖</title>
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg,#ff4d6d,#ff8fa3,#ffc2d1);
+    font-family: Arial, sans-serif;
+    text-align:center;
+    overflow:hidden;
+    color:white;
+    height:100vh;
+}
+
+h1{
+    margin-top:15vh;
+    font-size:40px;
+    animation: latido 1.5s infinite;
+    text-shadow:2px 2px 10px rgba(0,0,0,0.3);
+}
+
+@keyframes latido{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.1);}
+    100%{transform:scale(1);}
+}
+
+.botones{
+    position:relative;
+    width:100%;
+    height:40vh;
+}
+
+button{
+    padding:18px 40px;
+    font-size:20px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    position:absolute;
+}
+
+#si{
+    background:white;
+    color:#ff4d6d;
+    left:30%;
+    top:40%;
+    font-weight:bold;
+}
+
+#no{
+    background:#333;
+    color:white;
+    left:55%;
+    top:40%;
+}
+
+.carta{
+    margin-top:30px;
+    font-size:22px;
+    padding:20px;
+    animation: aparecer 2s ease-in-out;
+}
+
+@keyframes aparecer{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+.corazon{
+    position:absolute;
+    animation: flotar 6s linear infinite;
+}
+
+@keyframes flotar{
+    0%{transform:translateY(100vh); opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<h1>Judith 💖<br>¿Quieres ser mi San Valentín? ✨</h1>
+
+<div class="botones">
+    <button id="si">Sí 💘</button>
+    <button id="no">No 😳</button>
+</div>
+
+<div id="final"></div>
+
+<script>
+
+const frases = [
+"✨ Pero decoradooo 💖",
+"🥺 Ándaleee 💞",
+"💘 ¿Deberitas no quieres?",
+"😩 Jura que no quieres...",
+"😏 A que me dices que sí 💕",
+"🥰 Amor, dime que sí ándale 💗",
+"❤️ ¿Ya te había dicho lo mucho que te amo?",
+"🌹 Ándale ya di que síii 💓",
+"👑 Prometo que seré el mejor novio de todos 💖"
+];
+
+let tamañoSi = 1;
+
+const botonNo = document.getElementById("no");
+const botonSi = document.getElementById("si");
+
+function moverNo(){
+    const ancho = window.innerWidth - 150;
+    const alto = window.innerHeight - 150;
+
+    botonNo.style.left = Math.random()*ancho + "px";
+    botonNo.style.top = Math.random()*alto + "px";
+
+    botonNo.innerHTML = frases[Math.floor(Math.random()*frases.length)];
+
+    tamañoSi += 0.15;
+    botonSi.style.transform = "scale("+tamañoSi+")";
+}
+
+/* Funciona en PC */
+botonNo.addEventListener("mouseover", moverNo);
+/* Funciona en celular */
+botonNo.addEventListener("touchstart", moverNo);
+
+botonSi.addEventListener("click", function(){
+    document.body.innerHTML = `
+    <h1>¡SABÍA QUE DIRÍAS QUE SÍ! 💖✨</h1>
+    <div class="carta">
+    Judith, gracias por hacer mi mundo más bonito 🌎💗<br><br>
+    Prometo cuidarte, hacerte reír, abrazarte fuerte y
+    darte el mejor San Valentín de todos ❤️<br><br>
+    Eres lo más especial que tengo 🥰
+    </div>
+    `;
+});
+
+/* Corazones flotando */
+setInterval(()=>{
+    const corazon = document.createElement("div");
+    corazon.classList.add("corazon");
+    corazon.innerHTML = "💖";
+    corazon.style.left = Math.random()*100 + "vw";
+    corazon.style.fontSize = (Math.random()*30+20)+"px";
+    document.body.appendChild(corazon);
+
+    setTimeout(()=>{corazon.remove();},6000);
+},250);
+
+</script>
+
+</body>
+</html>
